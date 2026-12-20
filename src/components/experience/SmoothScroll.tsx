@@ -42,7 +42,7 @@ export function SmoothScroll() {
 
   // Refresh ScrollTrigger measurements once the first-load preloader hands control to the page
   useEffect(() => {
-    if (introPhase !== 'ready') return;
+    if (introPhase !== 'complete') return;
     ensureGsapRegistered();
 
     const rafId = window.requestAnimationFrame(() => {

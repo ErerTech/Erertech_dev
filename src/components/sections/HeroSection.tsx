@@ -76,7 +76,8 @@ export function HeroSection() {
   const { resolvedTheme } = useTheme();
   const addisTime = useAddisAbabaTime();
   const prefersReducedMotion = usePrefersReducedMotion();
-  const { isHeroReady } = useExperience();
+  const { isHeroReady, isIntroActive } = useExperience();
+  const hideUntilReveal = !isHeroReady && !prefersReducedMotion;
 
   useEffect(() => {
     if (!isHeroReady || hasAnimatedRef.current || !containerRef.current) return;
@@ -88,46 +89,25 @@ export function HeroSection() {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: MOTION_EASE.expo } });
 
+      // Frame 06 sequence:
+      // 1. First hero headline begins entering immediately (before orange sweep fully exits),
+      //    followed closely by lines 2 and 3.
       tl.fromTo(
-        '[data-brand-stroke]',
-        { strokeDasharray: 100, strokeDashoffset: 100 },
-        { strokeDashoffset: 0, duration: MOTION_DURATION.section, stagger: 0.1 },
-        0.04,
+        '[data-hero-line]',
+        { yPercent: 112, opacity: 0 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          duration: 0.92,
+          stagger: MOTION_STAGGER.heroLine,
+          clearProps: 'transform,opacity',
+        },
+        0,
       )
-        .fromTo(
-          '[data-brand-accent-stroke]',
-          { strokeDasharray: 100, strokeDashoffset: 100 },
-          { strokeDashoffset: 0, duration: MOTION_DURATION.reveal },
-          0.28,
-        )
-        .fromTo(
-          '[data-hero-line]',
-          { yPercent: 112, opacity: 0 },
-          {
-            yPercent: 0,
-            opacity: 1,
-            duration: 0.92,
-            stagger: MOTION_STAGGER.heroLine,
-            clearProps: 'transform,opacity',
-          },
-          0.08,
-        )
-        .fromTo(
-          '[data-hero-reveal]',
-          { y: 20, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.72,
-            stagger: 0.08,
-            ease: MOTION_EASE.primary,
-            clearProps: 'transform,opacity',
-          },
-          0.32,
-        )
+        // 2. Interactive twin-peak mountain environment awakens smoothly behind the type
         .fromTo(
           '[data-hero-peaks]',
-          { opacity: 0, scale: 1.03 },
+          { opacity: 0, scale: 1.045 },
           {
             opacity: 1,
             scale: 1,
@@ -135,18 +115,58 @@ export function HeroSection() {
             ease: MOTION_EASE.smooth,
             clearProps: 'transform,opacity',
           },
-          0.14,
+          0.08,
+        )
+        // 3. Synchronized top brand mark strokes & metadata
+        .fromTo(
+          '[data-brand-stroke]',
+          { strokeDasharray: 100, strokeDashoffset: 100 },
+          { strokeDashoffset: 0, duration: MOTION_DURATION.section, stagger: 0.09 },
+          0.12,
+        )
+        .fromTo(
+          '[data-brand-accent-stroke]',
+          { strokeDasharray: 100, strokeDashoffset: 100 },
+          { strokeDashoffset: 0, duration: MOTION_DURATION.reveal },
+          0.32,
+        )
+        // 4. Supporting studio editorial text & CTAs
+        .fromTo(
+          '[data-hero-reveal]',
+          { y: 18, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.68,
+            stagger: 0.075,
+            ease: MOTION_EASE.primary,
+            clearProps: 'transform,opacity',
+          },
+          0.22,
         )
         .fromTo(
           '[data-hero-rule]',
           { scaleX: 0, transformOrigin: 'left center' },
           {
             scaleX: 1,
-            duration: 0.85,
+            duration: 0.8,
             ease: MOTION_EASE.smooth,
             clearProps: 'transform',
           },
-          0.42,
+          0.26,
+        )
+        // 5. Scroll indicator enters cleanly after headline & navigation settle
+        .fromTo(
+          '[data-hero-scroll]',
+          { y: 14, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.62,
+            ease: MOTION_EASE.primary,
+            clearProps: 'transform,opacity',
+          },
+          0.38,
         );
     }, containerRef);
 
@@ -167,24 +187,33 @@ export function HeroSection() {
     <section
       ref={containerRef}
       aria-labelledby="hero-heading"
+      data-hero-active={isHeroReady ? 'true' : 'false'}
       className="relative -mt-[calc(72px+env(safe-area-inset-top))] sm:-mt-[calc(80px+env(safe-area-inset-top))] min-h-[100svh] flex flex-col justify-between overflow-x-clip bg-[var(--background)]"
     >
       {/* Integrated unboxed full-bleed DigitalPeaks atmospheric architectural layer */}
       <div
         data-hero-peaks
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 overflow-hidden flex items-center justify-center"
+        className={`pointer-events-none absolute inset-0 z-0 overflow-hidden flex items-center justify-center ${
+          hideUntilReveal ? 'opacity-0' : ''
+        }`}
       >
         <div className="w-full h-full max-w-[1440px] mx-auto opacity-[0.4] dark:opacity-[0.5] sm:opacity-[0.5] dark:sm:opacity-[0.58] translate-y-4 sm:translate-y-4">
-          <Suspense
-            fallback={
-              <div className="w-full h-full">
-                <DigitalPeaksFallbackSvg isDark={resolvedTheme === 'dark'} ambient />
-              </div>
-            }
-          >
-            <DigitalPeaks ambient className="min-h-full" />
-          </Suspense>
+          {isHeroReady ? (
+            <Suspense
+              fallback={
+                <div className="w-full h-full">
+                  <DigitalPeaksFallbackSvg isDark={resolvedTheme === 'dark'} ambient />
+                </div>
+              }
+            >
+              <DigitalPeaks ambient className="min-h-full" />
+            </Suspense>
+          ) : (
+            <div className="w-full h-full">
+              <DigitalPeaksFallbackSvg isDark={resolvedTheme === 'dark'} ambient />
+            </div>
+          )}
         </div>
 
         {/* Subtle perimeter vignette so oversized editorial typography retains tack-sharp contrast */}
@@ -198,11 +227,17 @@ export function HeroSection() {
       </div>
 
       {/* Main cinematic hero canvas */}
-      <div className="relative z-10 erer-container flex-1 flex flex-col justify-between pt-[84px] sm:pt-[112px] pb-6 sm:pb-9">
+      <div
+        className={`relative z-10 erer-container flex-1 flex flex-col justify-between pt-[84px] sm:pt-[112px] pb-6 sm:pb-9 ${
+          isIntroActive && !isHeroReady ? 'pointer-events-none' : ''
+        }`}
+      >
         {/* Top editorial index strip */}
         <div
           data-hero-reveal
-          className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)]/75 pb-3.5 sm:pb-4"
+          className={`flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)]/75 pb-3.5 sm:pb-4 ${
+            hideUntilReveal ? 'opacity-0' : ''
+          }`}
         >
           <div className="inline-flex items-center gap-3">
             <ErerTechBrandTrace />
@@ -229,21 +264,36 @@ export function HeroSection() {
           >
             {/* Line 1: Left-aligned */}
             <span className="block overflow-hidden py-[0.04em] -my-[0.04em] text-left">
-              <span data-hero-line className="block will-change-transform">
+              <span
+                data-hero-line
+                className={`block will-change-transform ${
+                  hideUntilReveal ? 'opacity-0 translate-y-full' : ''
+                }`}
+              >
                 WE ENGINEER
               </span>
             </span>
 
             {/* Line 2: Centrally offset */}
             <span className="block overflow-hidden py-[0.04em] -my-[0.04em] text-left sm:text-center lg:pl-[4vw]">
-              <span data-hero-line className="block will-change-transform">
+              <span
+                data-hero-line
+                className={`block will-change-transform ${
+                  hideUntilReveal ? 'opacity-0 translate-y-full' : ''
+                }`}
+              >
                 WHAT&apos;S
               </span>
             </span>
 
             {/* Line 3: Right-aligned with signature orange period */}
             <span className="block overflow-hidden py-[0.04em] -my-[0.04em] text-left sm:text-right">
-              <span data-hero-line className="block will-change-transform">
+              <span
+                data-hero-line
+                className={`block will-change-transform ${
+                  hideUntilReveal ? 'opacity-0 translate-y-full' : ''
+                }`}
+              >
                 NEXT<span className="text-[var(--accent)]">.</span>
               </span>
             </span>
@@ -255,11 +305,18 @@ export function HeroSection() {
           <div
             data-hero-rule
             aria-hidden="true"
-            className="h-px w-full bg-[var(--border)]"
+            className={`h-px w-full bg-[var(--border)] ${
+              hideUntilReveal ? 'scale-x-0 origin-left' : ''
+            }`}
           />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
-            <div data-hero-reveal className="lg:col-span-5 space-y-5">
+            <div
+              data-hero-reveal
+              className={`lg:col-span-5 space-y-5 ${
+                hideUntilReveal ? 'opacity-0' : ''
+              }`}
+            >
               <p className="type-body-lg text-[var(--text)] max-w-[33rem]">
                 An independent software engineering and digital technology studio based in{' '}
                 {COMPANY_CONFIG.city}, {COMPANY_CONFIG.country}.
@@ -281,18 +338,25 @@ export function HeroSection() {
               </div>
             </div>
 
-            <div
-              data-hero-reveal
-              className="lg:col-span-7 flex flex-wrap sm:flex-nowrap items-center justify-between lg:justify-end gap-x-10 gap-y-4 pt-2 lg:pt-0"
-            >
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-1.5 type-tech text-[var(--muted)]">
+            <div className="lg:col-span-7 flex flex-wrap sm:flex-nowrap items-center justify-between lg:justify-end gap-x-10 gap-y-4 pt-2 lg:pt-0">
+              <div
+                data-hero-reveal
+                className={`flex flex-wrap items-center gap-x-6 gap-y-1.5 type-tech text-[var(--muted)] ${
+                  hideUntilReveal ? 'opacity-0' : ''
+                }`}
+              >
                 <span>
                   {COMPANY_CONFIG.city.toUpperCase()}, {COMPANY_CONFIG.country.toUpperCase()}
                 </span>
                 <span className="text-[var(--foreground)]/85">{addisTime}</span>
               </div>
 
-              <ScrollIndicator onClick={scrollToStudio} label="Scroll to explore" />
+              <div
+                data-hero-scroll
+                className={hideUntilReveal ? 'opacity-0' : ''}
+              >
+                <ScrollIndicator onClick={scrollToStudio} label="Scroll to explore" />
+              </div>
             </div>
           </div>
         </div>

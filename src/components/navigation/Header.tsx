@@ -36,7 +36,7 @@ export function Header() {
     strength: 0.2,
   });
 
-  // Coordinate subtle header reveal once the first-load intro clears
+  // Coordinate subtle header reveal once Frame 06 handoff triggers
   useEffect(() => {
     if (!isHeroReady || hasRevealedRef.current || !headerRef.current) return;
     hasRevealedRef.current = true;
@@ -47,14 +47,14 @@ export function Header() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         '[data-nav-reveal]',
-        { y: -10, opacity: 0 },
+        { y: -12, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.56,
+          duration: 0.62,
           stagger: MOTION_STAGGER.nav,
-          ease: MOTION_EASE.primary,
-          delay: 0.08,
+          ease: MOTION_EASE.expo,
+          delay: 0.16,
           clearProps: 'transform,opacity',
         },
       );

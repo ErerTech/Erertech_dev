@@ -8,6 +8,8 @@ import React, {
 } from 'react';
 import {
   type IntroPhase,
+  isHeroRevealPhase,
+  isIntroActivePhase,
   PRELOADER_STORAGE_KEY,
   shouldShowPreloader,
 } from '../../lib/experience';
@@ -17,10 +19,12 @@ interface ExperienceContextValue {
   introPhase: IntroPhase;
   isIntroActive: boolean;
   isHeroReady: boolean;
+  isPreloaderPlaying: boolean;
   menuOpen: boolean;
   openMenu: () => void;
   closeMenu: () => void;
   toggleMenu: () => void;
+  setIntroPhase: (phase: IntroPhase) => void;
   beginIntroExit: () => void;
   completeIntro: () => void;
   skipIntro: () => void;
@@ -47,34 +51,42 @@ function writeSessionSeen(): void {
 }
 
 function getInitialIntroPhase(): IntroPhase {
-  if (typeof window === 'undefined') return 'ready';
+  if (typeof window === 'undefined') return 'complete';
   const prefersReducedMotion =
     window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
   const shouldShow = shouldShowPreloader({
     prefersReducedMotion,
     sessionSeen: readSessionSeen(),
     search: window.location.search,
+    isDev: Boolean(import.meta.env?.DEV),
   });
-  return shouldShow ? 'loading' : 'ready';
+  return shouldShow ? 'initializing' : 'complete';
 }
 
 export function ExperienceProvider({ children }: { children: React.ReactNode }) {
   const prefersReducedMotion = usePrefersReducedMotion();
-  const [introPhase, setIntroPhase] = useState<IntroPhase>(getInitialIntroPhase);
+  const [introPhase, setIntroPhaseState] = useState<IntroPhase>(getInitialIntroPhase);
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const setIntroPhase = useCallback((next: IntroPhase) => {
+    setIntroPhaseState((prev) => {
+      if (prev === 'complete' && next !== 'complete') return prev;
+      return next;
+    });
+  }, []);
+
   const beginIntroExit = useCallback(() => {
-    setIntroPhase((prev) => (prev === 'loading' ? 'exiting' : prev));
+    setIntroPhaseState((prev) => (prev === 'complete' ? prev : 'exiting'));
   }, []);
 
   const completeIntro = useCallback(() => {
     writeSessionSeen();
-    setIntroPhase('ready');
+    setIntroPhaseState('complete');
   }, []);
 
   const skipIntro = useCallback(() => {
     writeSessionSeen();
-    setIntroPhase('ready');
+    setIntroPhaseState('complete');
   }, []);
 
   const openMenu = useCallback(() => {
@@ -91,14 +103,14 @@ export function ExperienceProvider({ children }: { children: React.ReactNode }) 
 
   // Immediately bypass intro if user enables reduced motion mid-load
   useEffect(() => {
-    if (prefersReducedMotion && introPhase !== 'ready') {
+    if (prefersReducedMotion && introPhase !== 'complete') {
       writeSessionSeen();
-      setIntroPhase('ready');
+      setIntroPhaseState('complete');
     }
   }, [prefersReducedMotion, introPhase]);
 
   // Centralized scroll lock coordination (never leaks locked scroll on unmount)
-  const shouldLockScroll = introPhase !== 'ready' || menuOpen;
+  const shouldLockScroll = isIntroActivePhase(introPhase) || menuOpen;
   useEffect(() => {
     if (typeof document === 'undefined') return;
     if (!shouldLockScroll) {
@@ -121,12 +133,14 @@ export function ExperienceProvider({ children }: { children: React.ReactNode }) 
   const value = useMemo<ExperienceContextValue>(
     () => ({
       introPhase,
-      isIntroActive: introPhase !== 'ready',
-      isHeroReady: introPhase === 'exiting' || introPhase === 'ready',
+      isIntroActive: isIntroActivePhase(introPhase),
+      isHeroReady: isHeroRevealPhase(introPhase),
+      isPreloaderPlaying: introPhase !== 'complete',
       menuOpen,
       openMenu,
       closeMenu,
       toggleMenu,
+      setIntroPhase,
       beginIntroExit,
       completeIntro,
       skipIntro,
@@ -137,6 +151,7 @@ export function ExperienceProvider({ children }: { children: React.ReactNode }) 
       openMenu,
       closeMenu,
       toggleMenu,
+      setIntroPhase,
       beginIntroExit,
       completeIntro,
       skipIntro,
