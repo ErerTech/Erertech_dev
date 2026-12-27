@@ -119,7 +119,7 @@ export function ServiceDetailPage({ slug }: { slug: string }) {
 
             <div className="lg:col-span-5 lg:border-l lg:border-[var(--border)] lg:pl-10">
               <div className="flex items-center justify-between type-tech text-[var(--muted)] pb-4 border-t-2 border-t-[var(--accent)] pt-4 border-b border-b-[var(--border)]">
-                <span>TECHNICAL ARCHITECTURE</span>
+                <span>CAPABILITY IN PRACTICE</span>
                 <span className="text-[var(--accent-text)]">{service.number}</span>
               </div>
               <div className="my-7 text-[var(--foreground)]">

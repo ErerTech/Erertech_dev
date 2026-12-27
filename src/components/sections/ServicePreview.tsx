@@ -12,10 +12,10 @@ interface ServicePreviewProps {
 }
 
 /**
- * ServicePreview — Desktop floating architectural preview plate for ServicesSection.
+ * ServicePreview — Desktop floating photographic preview plate for ServicesSection.
  *
- * Pre-mounts all 6 original SVG ServiceIllustration studies so hovering between
- * rows crossfades cleanly at 60fps with zero network requests or layout shifts.
+ * Pre-mounts all 6 ServiceIllustration studies so hovering between rows crossfades
+ * cleanly without layout shifts.
  * Positioned in the right visual corridor so it never obstructs row titles.
  */
 export function ServicePreview({
@@ -60,8 +60,8 @@ export function ServicePreview({
           <span className="w-2 h-2 bg-[var(--accent)]" />
         </div>
 
-        {/* Stacked pre-mounted SVG plates for instantaneous smooth crossfade */}
-        <div className="relative aspect-[320/210] my-5 text-[var(--foreground)]">
+        {/* Stacked photographic plates for instantaneous smooth crossfade */}
+        <div className="relative aspect-[4/3] my-5 overflow-hidden">
           {services.map((service, idx) => {
             const isActive = idx === activeIndex;
             return (
@@ -73,7 +73,7 @@ export function ServicePreview({
               >
                 <ServiceIllustration
                   variant={service.illustrationKey}
-                  className="w-full h-auto max-h-full"
+                  className="h-full w-full"
                 />
               </div>
             );

@@ -3,8 +3,8 @@ import { COMPANY_CONFIG } from '../../config/company';
 import { usePrefersReducedMotion } from '../../hooks/useUtilities';
 import { ensureGsapRegistered, gsap } from '../../lib/gsap';
 import { MOTION_EASE, MOTION_STAGGER } from '../../lib/motion';
-import { BrandMountainContours } from '../graphics/TechnicalIllustrations';
 import { SectionLabel } from '../ui/EditorialPrimitives';
+import { EditorialImage } from '../ui/EditorialImage';
 import { InteractiveLink, SplitTextReveal } from '../ui/MotionPrimitives';
 
 const STUDIO_STATEMENT =
@@ -14,7 +14,7 @@ const STUDIO_STATEMENT =
  * Act 02 — Who we are (Editorial Studio Introduction).
  *
  * Full-width expressive manifesto with scroll-scrubbed typographic reveal,
- * subtle animated ErerTech mountain contours in the background, and zero boxes.
+ * subtle studio photography in the background, and zero boxes.
  */
 export function StudioIntroSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -73,16 +73,25 @@ export function StudioIntroSection() {
       aria-labelledby="studio-intro-heading"
       className="relative overflow-hidden border-b border-[var(--border)] py-24 sm:py-36 lg:py-48"
     >
-      {/* Subtle architectural twin-peak contour lines drifting gently with scroll */}
+      {/* Studio photography drifts gently with scroll behind the manifesto. */}
       <div
         ref={contourRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 text-[var(--foreground)]"
+        className="pointer-events-none absolute inset-0"
       >
-        <BrandMountainContours
-          strokeColor="currentColor"
-          opacity={0.07}
-          className="w-full h-full"
+        <EditorialImage
+          src="/images/hero-studio.jpg"
+          alt=""
+          className="h-full w-full"
+          imageClassName="opacity-25"
+          objectPosition="center 45%"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(90deg, var(--background) 0%, color-mix(in srgb, var(--background) 88%, transparent) 42%, color-mix(in srgb, var(--background) 32%, transparent) 100%)',
+          }}
         />
       </div>
 

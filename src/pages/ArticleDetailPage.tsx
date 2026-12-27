@@ -96,7 +96,7 @@ export function ArticleDetailPage() {
             </div>
 
             <div className="mt-12 max-w-5xl">
-              <ArticleCoverGraphic variant={article.coverVariant} className="w-full aspect-[16/8]" />
+              <ArticleCoverGraphic variant={article.coverVariant} className="w-full" ratio="16 / 8" />
             </div>
           </div>
         </header>

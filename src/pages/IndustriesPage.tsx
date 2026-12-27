@@ -11,6 +11,7 @@ import {
   DirectionalArrow,
   SectionLabel,
 } from '../components/ui/EditorialPrimitives';
+import { EditorialPageHero } from '../components/ui/EditorialPageHero';
 
 const SECTOR_SERVICE_MAP: Record<string, string[]> = {
   'financial-services': ['software-development', 'enterprise-systems', 'cybersecurity'],
@@ -69,60 +70,55 @@ export function IndustriesPage() {
       />
 
       {/* Editorial Header + Horizontal 10-Sector Selector Matrix */}
-      <section className="border-b border-[var(--border)]">
-        <div className="erer-container pt-14 sm:pt-28 pb-10 sm:pb-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-            <div className="lg:col-span-8">
-              <SectionLabel text="INDUSTRY CAPABILITIES" showIndicator />
-              <h1 className="type-page mt-6">
-                Built around your industry<span className="text-[var(--accent)]">.</span>
-              </h1>
-            </div>
-            <div className="lg:col-span-4">
-              <p className="type-body-lg text-[var(--text)]">{INDUSTRIES_INTRO}</p>
-            </div>
-          </div>
-
-          {/* 01-10 Quick Sector Index */}
-          <div
-            role="tablist"
-            aria-label="Select industry sector"
-            className="mt-14 border-t border-[var(--border)] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
-          >
-            {INDUSTRIES.map((sector, idx) => {
-              const selected = sector.id === current.id;
-              return (
-                <button
-                  key={sector.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  aria-controls="sector-dossier"
-                  onClick={() => setActiveId(sector.id)}
-                  className={`group min-w-0 min-h-[60px] text-left py-3.5 sm:py-4 px-2.5 sm:px-4 border-b border-[var(--border)] transition-colors duration-200 relative ${
-                    selected
-                      ? 'bg-[var(--surface)] text-[var(--foreground)]'
-                      : 'text-[var(--muted)] hover:text-[var(--foreground)]'
-                  }`}
-                >
-                  {selected && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute top-0 left-0 right-0 h-[2px] bg-[var(--accent)]"
-                    />
-                  )}
-                  <div className="font-mono-tech text-[11px] text-[var(--accent-text)]">
-                    {String(idx + 1).padStart(2, '0')}
-                  </div>
-                  <div className="font-display text-sm sm:text-[15px] font-medium mt-1.5 leading-snug">
-                    {sector.name}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
+      <EditorialPageHero
+        label="INDUSTRY CAPABILITIES"
+        image="/images/service-enterprise.jpg"
+        title={
+          <>
+            Built around your industry<span className="text-[var(--accent)]">.</span>
+          </>
+        }
+        description={INDUSTRIES_INTRO}
+      >
+        {/* 01-10 Quick Sector Index */}
+        <div
+          role="tablist"
+          aria-label="Select industry sector"
+          className="mt-14 border-t border-[var(--border)] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
+        >
+          {INDUSTRIES.map((sector, idx) => {
+            const selected = sector.id === current.id;
+            return (
+              <button
+                key={sector.id}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                aria-controls="sector-dossier"
+                onClick={() => setActiveId(sector.id)}
+                className={`group min-w-0 min-h-[60px] text-left py-3.5 sm:py-4 px-2.5 sm:px-4 border-b border-[var(--border)] transition-colors duration-200 relative ${
+                  selected
+                    ? 'bg-[var(--surface)] text-[var(--foreground)]'
+                    : 'text-[var(--muted)] hover:text-[var(--foreground)]'
+                }`}
+              >
+                {selected && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-0 left-0 right-0 h-[2px] bg-[var(--accent)]"
+                  />
+                )}
+                <div className="font-mono-tech text-[11px] text-[var(--accent-text)]">
+                  {String(idx + 1).padStart(2, '0')}
+                </div>
+                <div className="font-display text-sm sm:text-[15px] font-medium mt-1.5 leading-snug">
+                  {sector.name}
+                </div>
+              </button>
+            );
+          })}
         </div>
-      </section>
+      </EditorialPageHero>
 
       {/* Featured Sector Architectural Dossier */}
       <section
@@ -220,7 +216,7 @@ export function IndustriesPage() {
           <div className="lg:col-span-5 lg:border-l lg:border-[var(--border)] lg:pl-10 space-y-8">
             <IndustryDiagram
               industry={current}
-              index={activeIndex}
+              index={activeIndex + 1}
               total={INDUSTRIES.length}
             />
             <p className="pt-5 border-t border-[var(--border)] text-xs text-[var(--muted)] leading-relaxed">

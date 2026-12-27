@@ -84,11 +84,14 @@ export function Header() {
   }, [menuOpen]);
 
   const isContactActive = isRouteActive(location.pathname, '/contact');
+  const isImmersiveHero = location.pathname === '/' && !scrolled && !menuOpen;
 
   return (
     <header
       ref={headerRef}
       className={`fixed top-0 inset-x-0 z-[75] pt-[env(safe-area-inset-top)] transition-colors duration-300 ${
+        isImmersiveHero ? 'text-white' : ''
+      } ${
         menuOpen
           ? 'bg-transparent border-b border-transparent'
           : scrolled
@@ -101,6 +104,7 @@ export function Header() {
         <div data-nav-reveal className="flex items-center shrink-0">
           <InteractiveLogo
             to="/"
+            forceMode={isImmersiveHero ? 'dark' : undefined}
             onClick={() => {
               if (menuOpen) closeMenu();
             }}
@@ -112,13 +116,17 @@ export function Header() {
         <div
           data-nav-reveal
           aria-label={`Local studio time in ${COMPANY_CONFIG.city}: ${addisTime}`}
-          className="hidden lg:flex items-center gap-3 type-tech text-[var(--muted)] select-none"
+          className={`hidden lg:flex items-center gap-3 type-tech select-none ${
+            isImmersiveHero ? '!text-white/70' : 'text-[var(--muted)]'
+          }`}
         >
           <span>{COMPANY_CONFIG.city.toUpperCase()}</span>
           <span aria-hidden="true" className="text-[var(--accent)]">
             /
           </span>
-          <span className="text-[var(--foreground)]/85">{addisTime}</span>
+          <span className={isImmersiveHero ? '!text-white/90' : 'text-[var(--foreground)]/85'}>
+            {addisTime}
+          </span>
         </div>
 
         {/* Right: Primary Contact CTA + Minimal Menu Toggle */}
@@ -150,9 +158,13 @@ export function Header() {
             aria-expanded={menuOpen}
             aria-controls="erer-fullscreen-menu"
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="group inline-flex items-center gap-3 min-h-[44px] pl-3.5 pr-3 sm:pl-4 sm:pr-3.5 border border-[var(--border)] bg-[var(--background)]/85 text-[var(--foreground)] hover:border-[var(--accent)] transition-colors duration-200 cursor-pointer"
+            className={`group inline-flex items-center gap-3 min-h-[44px] pl-3.5 pr-3 sm:pl-4 sm:pr-3.5 border border-[var(--border)] bg-[var(--background)]/85 text-[var(--foreground)] hover:border-[var(--accent)] transition-colors duration-200 cursor-pointer ${
+              isImmersiveHero ? '!border-white/30 !bg-black/20 !text-white' : ''
+            }`}
           >
-            <span className="type-tech text-[var(--foreground)] tracking-[0.16em]">
+            <span className={`type-tech tracking-[0.16em] ${
+              isImmersiveHero ? '!text-white' : 'text-[var(--foreground)]'
+            }`}>
               {menuOpen ? 'Close' : 'Menu'}
             </span>
 

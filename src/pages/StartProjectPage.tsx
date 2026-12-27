@@ -19,7 +19,8 @@ import {
 } from '../lib/validation';
 import type { CurrencyCode, InquiryApiResponse, ProjectInquiryPayload } from '../types';
 import { PageSEO } from '../components/seo/PageSEO';
-import { DirectionalArrow, SectionLabel } from '../components/ui/EditorialPrimitives';
+import { DirectionalArrow } from '../components/ui/EditorialPrimitives';
+import { EditorialPageHero } from '../components/ui/EditorialPageHero';
 
 const STEPS = [
   { number: 1, title: 'Services' },
@@ -298,47 +299,48 @@ export function StartProjectPage() {
         }}
       />
 
-      <section className="border-b border-[var(--border)]">
-        <div className="erer-container py-14 sm:py-24">
-          <SectionLabel text="PROJECT INQUIRY" showIndicator />
-          <h1 className="type-page mt-5 max-w-4xl">
+      <EditorialPageHero
+        label="PROJECT INQUIRY"
+        image="/images/project-portal.jpg"
+        title={
+          <>
             Scope what we&apos;ll build together
             <span className="text-[var(--accent)]">.</span>
-          </h1>
-
-          {/* Progress Indicator */}
-          <div className="mt-10 max-w-4xl">
-            <div className="flex flex-wrap items-center justify-between gap-4 type-tech text-[var(--muted)] mb-3">
-              <span>
-                STEP 0{step} OF 0{STEPS.length} — {STEPS[step - 1].title.toUpperCase()}
-              </span>
-              <span>{Math.round(progress)}%</span>
-            </div>
-            <div className="w-full h-1 bg-[var(--border)] overflow-hidden">
-              <div
-                className="h-full bg-[var(--accent)] transition-all duration-300"
-                style={{ width: `${progress}%` }}
-              />
-            </div>
-            <ol className="mt-4 hidden sm:grid grid-cols-5 gap-2">
-              {STEPS.map((item) => (
-                <li
-                  key={item.number}
-                  className={`text-xs font-mono-tech ${
-                    item.number === step
-                      ? 'text-[var(--accent-text)] font-medium'
-                      : item.number < step
-                        ? 'text-[var(--foreground)]'
-                        : 'text-[var(--muted)]'
-                  }`}
-                >
-                  0{item.number}. {item.title}
-                </li>
-              ))}
-            </ol>
+          </>
+        }
+      >
+        {/* Progress Indicator */}
+        <div className="mt-10 max-w-4xl">
+          <div className="flex flex-wrap items-center justify-between gap-4 type-tech text-[var(--muted)] mb-3">
+            <span>
+              STEP 0{step} OF 0{STEPS.length} — {STEPS[step - 1].title.toUpperCase()}
+            </span>
+            <span>{Math.round(progress)}%</span>
           </div>
+          <div className="w-full h-1 bg-[var(--border)] overflow-hidden">
+            <div
+              className="h-full bg-[var(--accent)] transition-all duration-300"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+          <ol className="mt-4 hidden sm:grid grid-cols-5 gap-2">
+            {STEPS.map((item) => (
+              <li
+                key={item.number}
+                className={`text-xs font-mono-tech ${
+                  item.number === step
+                    ? 'text-[var(--accent-text)] font-medium'
+                    : item.number < step
+                      ? 'text-[var(--foreground)]'
+                      : 'text-[var(--muted)]'
+                }`}
+              >
+                0{item.number}. {item.title}
+              </li>
+            ))}
+          </ol>
         </div>
-      </section>
+      </EditorialPageHero>
 
       <section className="erer-section">
         <div className="erer-container max-w-4xl">

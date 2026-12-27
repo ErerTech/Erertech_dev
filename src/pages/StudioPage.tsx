@@ -1,7 +1,7 @@
 import { COMPANY_CONFIG } from '../config/company';
 import { APPROACH_STEPS } from '../data/approach';
 import { STUDIO_PRINCIPLES } from '../data/careers';
-import { BrandMountainContours } from '../components/graphics/TechnicalIllustrations';
+import { EditorialImage } from '../components/ui/EditorialImage';
 import { PageSEO } from '../components/seo/PageSEO';
 import { ActionLink, SectionLabel } from '../components/ui/EditorialPrimitives';
 import { useAddisAbabaTime } from '../hooks/useUtilities';
@@ -41,10 +41,23 @@ export function StudioPage() {
 
       {/* Hero */}
       <section className="relative border-b border-[var(--border)] overflow-hidden">
-        <BrandMountainContours
-          strokeColor="currentColor"
-          opacity={0.07}
-          className="absolute inset-0 w-full h-full text-[var(--foreground)]"
+        <div className="absolute inset-0">
+          <EditorialImage
+            src="/images/hero-studio.jpg"
+            alt=""
+            priority
+            className="h-full w-full"
+            imageClassName="opacity-40"
+            objectPosition="center 42%"
+          />
+        </div>
+        <div
+          className="absolute inset-0"
+          aria-hidden="true"
+          style={{
+            background:
+              'linear-gradient(90deg, var(--background) 0%, color-mix(in srgb, var(--background) 72%, transparent) 58%, color-mix(in srgb, var(--background) 28%, transparent) 100%)',
+          }}
         />
         <div className="erer-container relative z-10 py-20 sm:py-28 lg:py-36">
           <SectionLabel text="THE STUDIO" showIndicator />

@@ -85,7 +85,8 @@ export function InsightsSection() {
                   <div className="transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-0.5">
                     <ArticleCoverGraphic
                       variant={article.coverVariant}
-                      className="w-full aspect-[4/3]"
+                      className="w-full"
+                      ratio="4 / 3"
                     />
                   </div>
                 </Link>
