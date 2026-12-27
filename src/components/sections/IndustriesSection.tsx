@@ -111,7 +111,7 @@ export function IndustriesSection() {
             })}
           </div>
 
-          {/* Adaptive unboxed industry schematic column */}
+          {/* Adaptive unboxed industry photography column */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 lg:border-l lg:border-[var(--border)] lg:pl-10">
             <IndustryDiagram
               industry={selectedIndustry}

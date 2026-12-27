@@ -4,6 +4,7 @@ import { COMPANY_CONFIG, normalizeOptionalString } from '../config/company';
 import { OPEN_POSITIONS } from '../data/careers';
 import { useAddisAbabaTime } from '../hooks/useUtilities';
 import { PageSEO } from '../components/seo/PageSEO';
+import { EditorialPageHero } from '../components/ui/EditorialPageHero';
 import {
   ActionLink,
   DirectionalArrow,
@@ -80,48 +81,45 @@ export function CareersPage() {
       />
 
       {/* Editorial Hero */}
-      <section className="border-b border-[var(--border)]">
-        <div className="erer-container py-20 sm:py-28">
-          <SectionLabel text="CAREERS AT ERERTECH" showIndicator />
-          <h1 className="type-page mt-6 max-w-4xl">
+      <EditorialPageHero
+        label="CAREERS AT ERERTECH"
+        image="/images/service-consulting.jpg"
+        title={
+          <>
             Build work you&apos;re proud to sign your name to
             <span className="text-[var(--accent)]">.</span>
-          </h1>
-          <p className="type-body-lg text-[var(--text)] mt-7 max-w-2xl">
-            Our studio in Addis Ababa is built for engineers, designers, and security
-            practitioners who value clear thinking, honest engineering trade-offs, and
-            calm, focused execution.
-          </p>
-
-          {/* Studio Rhythm Metadata Strip */}
-          <dl className="mt-14 pt-8 border-t border-[var(--border)] grid grid-cols-2 lg:grid-cols-4 gap-8">
-            <div>
-              <dt className="type-tech text-[var(--muted)]">STUDIO BASE</dt>
-              <dd className="font-display text-lg sm:text-xl font-medium mt-2">
-                {COMPANY_CONFIG.city}, {COMPANY_CONFIG.country}
-              </dd>
-            </div>
-            <div>
-              <dt className="type-tech text-[var(--muted)]">TIMEZONE</dt>
-              <dd className="font-display text-lg sm:text-xl font-medium mt-2">
-                {addisTime} EAT ({COMPANY_CONFIG.utcOffsetLabel})
-              </dd>
-            </div>
-            <div>
-              <dt className="type-tech text-[var(--muted)]">WORKING STYLE</dt>
-              <dd className="font-display text-lg sm:text-xl font-medium mt-2">
-                Written clarity &amp; deep focus
-              </dd>
-            </div>
-            <div>
-              <dt className="type-tech text-[var(--muted)]">HIRING POLICY</dt>
-              <dd className="font-display text-lg sm:text-xl font-medium mt-2">
-                Confirmed vacancies only
-              </dd>
-            </div>
-          </dl>
-        </div>
-      </section>
+          </>
+        }
+        description="Our studio in Addis Ababa is built for engineers, designers, and security practitioners who value clear thinking, honest engineering trade-offs, and calm, focused execution."
+      >
+        {/* Studio Rhythm Metadata Strip */}
+        <dl className="mt-14 pt-8 border-t border-[var(--border)] grid grid-cols-2 lg:grid-cols-4 gap-8">
+          <div>
+            <dt className="type-tech text-[var(--muted)]">STUDIO BASE</dt>
+            <dd className="font-display text-lg sm:text-xl font-medium mt-2">
+              {COMPANY_CONFIG.city}, {COMPANY_CONFIG.country}
+            </dd>
+          </div>
+          <div>
+            <dt className="type-tech text-[var(--muted)]">TIMEZONE</dt>
+            <dd className="font-display text-lg sm:text-xl font-medium mt-2">
+              {addisTime} EAT ({COMPANY_CONFIG.utcOffsetLabel})
+            </dd>
+          </div>
+          <div>
+            <dt className="type-tech text-[var(--muted)]">WORKING STYLE</dt>
+            <dd className="font-display text-lg sm:text-xl font-medium mt-2">
+              Written clarity &amp; deep focus
+            </dd>
+          </div>
+          <div>
+            <dt className="type-tech text-[var(--muted)]">HIRING POLICY</dt>
+            <dd className="font-display text-lg sm:text-xl font-medium mt-2">
+              Confirmed vacancies only
+            </dd>
+          </div>
+        </dl>
+      </EditorialPageHero>
 
       {/* Three Craft Pillars — Distinct from StudioPage's 2-column principles */}
       <section className="erer-section border-b border-[var(--border)]">

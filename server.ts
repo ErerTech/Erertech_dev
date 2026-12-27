@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { createServer as createHttpServer } from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -404,6 +405,7 @@ async function handleProjectInquirySubmission(req: express.Request, res: express
 
 async function startServer() {
   const app = express();
+  const httpServer = createHttpServer(app);
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
 
@@ -489,7 +491,12 @@ async function startServer() {
   if (!isProduction) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        // Arena exposes the app as one preview origin. Attach HMR to the same
+        // HTTP server instead of Vite's separate middleware-mode port (24678).
+        ws: { server: httpServer },
+      },
       appType: 'custom',
     });
     app.use(vite.middlewares);
@@ -540,7 +547,7 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
+  httpServer.listen(PORT, '0.0.0.0', () => {
     console.info(`ErerTech server listening on http://localhost:${PORT}`);
   });
 }

@@ -171,7 +171,7 @@ export function ApproachSection() {
             </nav>
           </div>
 
-          {/* Center Sticky Architectural Plate */}
+          {/* Center Sticky Photographic Plate */}
           <div className="col-span-4 sticky top-28">
             <div ref={diagramRef}>
               <ApproachDiagram

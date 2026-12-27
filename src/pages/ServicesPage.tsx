@@ -6,6 +6,7 @@ import { ServiceIllustration } from '../components/graphics/TechnicalIllustratio
 import { ContactCtaSection } from '../components/sections/ContactCtaSection';
 import { PageSEO } from '../components/seo/PageSEO';
 import { DirectionalArrow, SectionLabel } from '../components/ui/EditorialPrimitives';
+import { EditorialPageHero } from '../components/ui/EditorialPageHero';
 
 export function ServicesPage() {
   return (
@@ -42,19 +43,17 @@ export function ServicesPage() {
         ]}
       />
 
-      <section className="border-b border-[var(--border)]">
-        <div className="erer-container py-20 sm:py-28 lg:py-32">
-          <SectionLabel text="CAPABILITIES" showIndicator />
-          <h1 className="type-page mt-6 max-w-5xl">
+      <EditorialPageHero
+        label="CAPABILITIES"
+        image="/images/service-enterprise.jpg"
+        title={
+          <>
             Engineering disciplines built to work together
             <span className="text-[var(--accent)]">.</span>
-          </h1>
-          <p className="type-body-lg text-[var(--text)] mt-8 max-w-2xl">
-            Each service can be engaged independently or combined into an end-to-end
-            product, platform, and security delivery program.
-          </p>
-        </div>
-      </section>
+          </>
+        }
+        description="Each service can be engaged independently or combined into an end-to-end product, platform, and security delivery program."
+      />
 
       {/* Editorial Service Chapters */}
       <section className="border-b border-[var(--border)]">
@@ -112,7 +111,7 @@ export function ServicesPage() {
                   className="group block py-2"
                 >
                   <div className="flex items-center justify-between type-tech text-[var(--muted)] pb-4 border-b border-[var(--border)]">
-                    <span>SCHEMATIC PLATE</span>
+                    <span>CAPABILITY IN PRACTICE</span>
                     <span className="text-[var(--accent-text)]">{service.number}</span>
                   </div>
                   <div className="py-6 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1">

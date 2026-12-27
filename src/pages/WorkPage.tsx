@@ -9,10 +9,8 @@ import { MOTION_EASE } from '../lib/motion';
 import { ProjectVisualStudy } from '../components/graphics/TechnicalIllustrations';
 import { ContactCtaSection } from '../components/sections/ContactCtaSection';
 import { PageSEO } from '../components/seo/PageSEO';
-import {
-  DirectionalArrow,
-  SectionLabel,
-} from '../components/ui/EditorialPrimitives';
+import { DirectionalArrow } from '../components/ui/EditorialPrimitives';
+import { EditorialPageHero } from '../components/ui/EditorialPageHero';
 
 export function WorkPage() {
   const categories = getProjectCategories(PROJECTS);
@@ -80,52 +78,48 @@ export function WorkPage() {
         ]}
       />
 
-      <section className="border-b border-[var(--border)]">
-        <div className="erer-container py-14 sm:py-28">
-          <SectionLabel text="PORTFOLIO & STUDIES" showIndicator />
-          <h1 className="type-page mt-6 max-w-4xl">
+      <EditorialPageHero
+        label="PORTFOLIO & STUDIES"
+        image="/images/project-enterprise.jpg"
+        title={
+          <>
             Ideas turned into reality<span className="text-[var(--accent)]">.</span>
-          </h1>
-          <p className="type-body-lg text-[var(--text)] mt-7 max-w-2xl">
-            To maintain strict accuracy, our initial showcase presents clearly marked
-            concept projects illustrating ErerTech&apos;s interface craft and systems
-            architecture. Verified client case studies are published only with explicit
-            client approval.
-          </p>
-
-          {/* Interactive category filter controls */}
-          <div
-            role="group"
-            aria-label="Filter projects by discipline"
-            className="mt-10 sm:mt-12 flex flex-wrap gap-x-5 sm:gap-x-8 gap-y-1 border-b border-[var(--border)]"
-          >
-            {categories.map((cat) => {
-              const active = selectedCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`relative min-h-[44px] inline-flex items-center pb-2 sm:pb-4 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors duration-200 ${
-                    active
-                      ? 'text-[var(--foreground)]'
-                      : 'text-[var(--muted)] hover:text-[var(--foreground)]'
-                  }`}
-                >
-                  {cat}
-                  {active && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute bottom-[-1px] left-0 right-0 h-[2px] bg-[var(--accent)]"
-                    />
-                  )}
-                </button>
-              );
-            })}
-          </div>
+          </>
+        }
+        description="To maintain strict accuracy, our initial showcase presents clearly marked concept projects illustrating ErerTech's interface craft and systems architecture. Verified client case studies are published only with explicit client approval."
+      >
+        {/* Interactive category filter controls */}
+        <div
+          role="group"
+          aria-label="Filter projects by discipline"
+          className="mt-10 sm:mt-12 flex flex-wrap gap-x-5 sm:gap-x-8 gap-y-1 border-b border-[var(--border)]"
+        >
+          {categories.map((cat) => {
+            const active = selectedCategory === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setSelectedCategory(cat)}
+                className={`relative min-h-[44px] inline-flex items-center pb-2 sm:pb-4 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors duration-200 ${
+                  active
+                    ? 'text-[var(--foreground)]'
+                    : 'text-[var(--muted)] hover:text-[var(--foreground)]'
+                }`}
+              >
+                {cat}
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-[-1px] left-0 right-0 h-[2px] bg-[var(--accent)]"
+                  />
+                )}
+              </button>
+            );
+          })}
         </div>
-      </section>
+      </EditorialPageHero>
 
       <section className="erer-section border-b border-[var(--border)]">
         <div ref={listRef} className="erer-container">

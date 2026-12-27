@@ -13,8 +13,8 @@ import { PageSEO } from '../components/seo/PageSEO';
 import {
   ActionLink,
   DirectionalArrow,
-  SectionLabel,
 } from '../components/ui/EditorialPrimitives';
+import { EditorialPageHero } from '../components/ui/EditorialPageHero';
 import { useAddisAbabaTime } from '../hooks/useUtilities';
 
 const INITIAL_FORM: ContactFormPayload = {
@@ -199,20 +199,17 @@ export function ContactPage() {
         ]}
       />
 
-      <section className="border-b border-[var(--border)]">
-        <div className="erer-container py-14 sm:py-28">
-          <SectionLabel text="CONTACT" showIndicator />
-          <h1 className="type-page mt-6 max-w-4xl">
+      <EditorialPageHero
+        label="CONTACT"
+        image="/images/hero-studio.jpg"
+        title={
+          <>
             Let&apos;s start a clear conversation
             <span className="text-[var(--accent)]">.</span>
-          </h1>
-          <p className="type-body-lg text-[var(--text)] mt-7 max-w-2xl">
-            Tell us about your organization, technical goals, or upcoming digital
-            initiative. For scoped project briefs with budget and timeline preferences,
-            you can also use our guided inquiry builder.
-          </p>
-        </div>
-      </section>
+          </>
+        }
+        description="Tell us about your organization, technical goals, or upcoming digital initiative. For scoped project briefs with budget and timeline preferences, you can also use our guided inquiry builder."
+      />
 
       <section className="erer-section">
         <div className="erer-container grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">

@@ -4,6 +4,18 @@ import {
   TECHNOLOGY_ECOSYSTEM_NOTE,
 } from '../../data/technologies';
 import { ActionLink, SectionLabel } from '../ui/EditorialPrimitives';
+import { EditorialImage } from '../ui/EditorialImage';
+
+const TECHNOLOGY_IMAGES: Record<string, { src: string; alt: string }> = {
+  frontend: { src: '/images/service-web.jpg', alt: 'Designers crafting a responsive frontend experience' },
+  backend: { src: '/images/service-software.jpg', alt: 'Engineers building resilient backend services' },
+  mobile: { src: '/images/service-mobile.jpg', alt: 'A mobile product experience in a contemporary city' },
+  database: { src: '/images/project-enterprise.jpg', alt: 'Connected data operations in a modern enterprise environment' },
+  cloud: { src: '/images/project-enterprise.jpg', alt: 'Scalable cloud operations in a modern infrastructure setting' },
+  devops: { src: '/images/service-enterprise.jpg', alt: 'A delivery team reviewing repeatable deployment operations' },
+  design: { src: '/images/service-web.jpg', alt: 'Designers refining an accessible digital interface' },
+  security: { src: '/images/service-cybersecurity.jpg', alt: 'A security analyst monitoring a modern operations workspace' },
+};
 
 export function TechnologySection() {
   const [selectedId, setSelectedId] = useState<string>(TECHNOLOGY_CATEGORIES[0].id);
@@ -70,6 +82,13 @@ export function TechnologySection() {
             <p className="type-body-lg text-[var(--text)] mt-4 max-w-sm">
               {current.description}
             </p>
+            <EditorialImage
+              key={current.id}
+              src={TECHNOLOGY_IMAGES[current.id]?.src ?? '/images/hero-studio.jpg'}
+              alt={TECHNOLOGY_IMAGES[current.id]?.alt ?? 'ErerTech engineers collaborating in the studio'}
+              ratio="16 / 10"
+              className="mt-7 w-full"
+            />
             <div className="mt-9">
               <ActionLink to="/technologies" variant="text" icon="up-right">
                 Explore technologies

@@ -6,7 +6,8 @@ import { ARTICLES } from '../data/articles';
 import { filterArticles, getArticleCategories } from '../lib/filters';
 import { ArticleCoverGraphic } from '../components/graphics/TechnicalIllustrations';
 import { PageSEO } from '../components/seo/PageSEO';
-import { DirectionalArrow, SectionLabel } from '../components/ui/EditorialPrimitives';
+import { DirectionalArrow } from '../components/ui/EditorialPrimitives';
+import { EditorialPageHero } from '../components/ui/EditorialPageHero';
 
 export function InsightsPage() {
   const categories = getArticleCategories(ARTICLES);
@@ -51,80 +52,78 @@ export function InsightsPage() {
         ]}
       />
 
-      <section className="border-b border-[var(--border)]">
-        <div className="erer-container py-14 sm:py-28">
-          <SectionLabel text="INSIGHTS & ENGINEERING NOTES" showIndicator />
-          <h1 className="type-page mt-6 max-w-4xl">
+      <EditorialPageHero
+        label="INSIGHTS & ENGINEERING NOTES"
+        image="/images/project-portal.jpg"
+        title={
+          <>
             What we&apos;re thinking<span className="text-[var(--accent)]">.</span>
-          </h1>
-          <p className="type-body-lg text-[var(--text)] mt-7 max-w-2xl">
-            Practical writing on software architecture, digital strategy, and security
-            engineering for technical leaders and growing businesses.
-          </p>
-
-          {/* Search & Category Controls */}
-          <div className="mt-10 sm:mt-12 flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 border-b border-[var(--border)]">
-            <div
-              role="group"
-              aria-label="Filter articles by category"
-              className="flex flex-wrap gap-x-5 sm:gap-x-8 gap-y-1"
-            >
-              {categories.map((cat) => {
-                const active = selectedCategory === cat;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setSelectedCategory(cat)}
-                    className={`relative min-h-[44px] inline-flex items-center pb-2 sm:pb-4 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors ${
-                      active
-                        ? 'text-[var(--foreground)]'
-                        : 'text-[var(--muted)] hover:text-[var(--foreground)]'
-                    }`}
-                  >
-                    {cat}
-                    {active && (
-                      <span
-                        aria-hidden="true"
-                        className="absolute bottom-[-1px] left-0 right-0 h-[2px] bg-[var(--accent)]"
-                      />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="relative w-full md:w-80 pb-1 sm:pb-2">
-              <label htmlFor="insights-search" className="sr-only">
-                Search insights articles
-              </label>
-              <Search
-                className="w-4 h-4 text-[var(--muted)] absolute left-0 top-1/2 -translate-y-1/2 pointer-events-none"
-                aria-hidden="true"
-              />
-              <input
-                id="insights-search"
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search articles..."
-                className="w-full min-h-[44px] scroll-mt-24 pl-7 pr-11 py-2 text-base sm:text-sm bg-transparent border-0 text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none"
-              />
-              {query && (
+          </>
+        }
+        description="Practical writing on software architecture, digital strategy, and security engineering for technical leaders and growing businesses."
+      >
+        {/* Search & Category Controls */}
+        <div className="mt-10 sm:mt-12 flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 border-b border-[var(--border)]">
+          <div
+            role="group"
+            aria-label="Filter articles by category"
+            className="flex flex-wrap gap-x-5 sm:gap-x-8 gap-y-1"
+          >
+            {categories.map((cat) => {
+              const active = selectedCategory === cat;
+              return (
                 <button
+                  key={cat}
                   type="button"
-                  onClick={() => setQuery('')}
-                  aria-label="Clear search query"
-                  className="absolute right-0 top-1/2 -translate-y-1/2 w-11 h-11 inline-flex items-center justify-center text-[var(--muted)] hover:text-[var(--foreground)]"
+                  aria-pressed={active}
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`relative min-h-[44px] inline-flex items-center pb-2 sm:pb-4 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors ${
+                    active
+                      ? 'text-[var(--foreground)]'
+                      : 'text-[var(--muted)] hover:text-[var(--foreground)]'
+                  }`}
                 >
-                  <X className="w-4 h-4" aria-hidden="true" />
+                  {cat}
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute bottom-[-1px] left-0 right-0 h-[2px] bg-[var(--accent)]"
+                    />
+                  )}
                 </button>
-              )}
-            </div>
+              );
+            })}
+          </div>
+
+          <div className="relative w-full md:w-80 pb-1 sm:pb-2">
+            <label htmlFor="insights-search" className="sr-only">
+              Search insights articles
+            </label>
+            <Search
+              className="w-4 h-4 text-[var(--muted)] absolute left-0 top-1/2 -translate-y-1/2 pointer-events-none"
+              aria-hidden="true"
+            />
+            <input
+              id="insights-search"
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search articles..."
+              className="w-full min-h-[44px] scroll-mt-24 pl-7 pr-11 py-2 text-base sm:text-sm bg-transparent border-0 text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery('')}
+                aria-label="Clear search query"
+                className="absolute right-0 top-1/2 -translate-y-1/2 w-11 h-11 inline-flex items-center justify-center text-[var(--muted)] hover:text-[var(--foreground)]"
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
+            )}
           </div>
         </div>
-      </section>
+      </EditorialPageHero>
 
       {/* Featured Lead Article when not actively filtering */}
       {!isFiltering && featured && (

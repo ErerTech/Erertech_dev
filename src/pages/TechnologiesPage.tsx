@@ -5,7 +5,7 @@ import {
 } from '../data/technologies';
 import { ContactCtaSection } from '../components/sections/ContactCtaSection';
 import { PageSEO } from '../components/seo/PageSEO';
-import { SectionLabel } from '../components/ui/EditorialPrimitives';
+import { EditorialPageHero } from '../components/ui/EditorialPageHero';
 
 export function TechnologiesPage() {
   return (
@@ -29,37 +29,36 @@ export function TechnologiesPage() {
         }}
       />
 
-      <section className="border-b border-[var(--border)]">
-        <div className="erer-container pt-20 sm:pt-28 pb-12 sm:pb-16">
-          <SectionLabel text="ENGINEERING ECOSYSTEM" showIndicator />
-          <h1 className="type-page mt-6 max-w-5xl">
+      <EditorialPageHero
+        label="ENGINEERING ECOSYSTEM"
+        image="/images/service-software.jpg"
+        title={
+          <>
             The right technology for the right problem
             <span className="text-[var(--accent)]">.</span>
-          </h1>
-          <p className="type-body-lg text-[var(--text)] mt-7 max-w-2xl">
-            {TECHNOLOGY_ECOSYSTEM_NOTE}
-          </p>
-
-          {/* Horizontal discipline jump index */}
-          <nav
-            aria-label="Technology disciplines index"
-            className="mt-12 pt-6 border-t border-[var(--border)] flex flex-wrap gap-x-7 gap-y-3"
-          >
-            {TECHNOLOGY_CATEGORIES.map((category, idx) => (
-              <a
-                key={category.id}
-                href={`#${category.id}`}
-                className="editorial-link text-xs sm:text-sm font-medium text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
-              >
-                <span className="font-mono-tech text-[11px] text-[var(--accent-text)] mr-1.5">
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
-                <span>{category.label}</span>
-              </a>
-            ))}
-          </nav>
-        </div>
-      </section>
+          </>
+        }
+        description={TECHNOLOGY_ECOSYSTEM_NOTE}
+      >
+        {/* Horizontal discipline jump index */}
+        <nav
+          aria-label="Technology disciplines index"
+          className="mt-12 pt-6 border-t border-[var(--border)] flex flex-wrap gap-x-7 gap-y-3"
+        >
+          {TECHNOLOGY_CATEGORIES.map((category, idx) => (
+            <a
+              key={category.id}
+              href={`#${category.id}`}
+              className="editorial-link text-xs sm:text-sm font-medium text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
+            >
+              <span className="font-mono-tech text-[11px] text-[var(--accent-text)] mr-1.5">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <span>{category.label}</span>
+            </a>
+          ))}
+        </nav>
+      </EditorialPageHero>
 
       <section className="erer-section border-b border-[var(--border)]">
         <div className="erer-container space-y-20">
